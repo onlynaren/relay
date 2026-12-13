@@ -1,0 +1,17 @@
+const fs=require('fs'),assert=require('node:assert/strict')
+const src=fs.readFileSync(__dirname+'/index.html','utf8').split('<script>')[1].split('</script>')[0]
+new Function(src)
+const {patterns,forecast}=new Function(src.slice(src.indexOf('function patterns'),src.indexOf('async function'))+';return {patterns,forecast}')()
+assert.equal(patterns('Maya','Patel','example.com').length,10)
+assert.equal(patterns('Éva',"O'Neil",'EXAMPLE.COM')[0],'eva.oneil@example.com')
+assert.deepEqual(patterns('M','K','a..com'),[])
+assert.deepEqual(patterns('','K','a.com'),[])
+const same=patterns('A','A','example.org')
+assert.deepEqual(same,['a.a','a','aa','a_a','a-a'].map(s=>s+'@example.org'))
+assert.deepEqual(forecast(1000,95,4,10,5000,10000),{delivered:950,replies:38,wins:3.8,gain:9000,roi:90,needed:2})
+assert.equal(forecast(0,100,100,100,50,100).roi,-100)
+assert.equal(forecast(1,100,100,100,20,0).roi,null)
+assert.equal(forecast(1,100,100,100,0,5).needed,null)
+assert.equal(forecast(10,100,100,100,30,100).needed,4)
+console.log('10 checks passed')
+
