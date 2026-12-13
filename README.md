@@ -1,5 +1,7 @@
 # Relay
-Independent AI-assisted portfolio project for Naren K. No affiliation with AeroLeads.
+Built by [@onlynaren](https://github.com/onlynaren) with AI assistance.
+
+Relay is a browser-based sales planning tool. Generate possible work email formats from a name and a domain, then model how delivery, replies, customer conversions and costs affect campaign profitability. The two tools work independently. No mailbox lookup or message delivery takes place.
 
 Open index.html in a modern browser. No installation, API key, tracking, or server is required. To deploy, put index.html at the repository root and use a static host with no build command. Run node test.cjs for the calculation and address checks.
 

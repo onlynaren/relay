@@ -3,37 +3,50 @@
 <title>Relay • B2B email permutator and outreach ROI calculator</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1150px;padding:0 4% 35px;background:#f5f6f2;color:#172f2b;font:15px/1.5 system-ui}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d7ded6}strong{font-size:23px;letter-spacing:-1px}i{display:inline-block;background:#c2f476;border-radius:10px;padding:0 9px;margin-right:8px;font-style:normal}small,p,footer{color:#546860;font-size:14px}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.055em;margin:32px 0 0;line-height:1.1}p{margin:8px 0 22px}main,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}section{background:white;border:1px solid #dde3da;border-radius:22px;padding:clamp(17px,2.4vw,30px)}b{font-size:11px;letter-spacing:1.6px;color:#29705b}h2{margin:4px 0;font-size:24px;letter-spacing:-.8px}label{font-size:13px;font-weight:600;display:block}input,select,button{color:inherit;font:inherit;padding:11px;border:1px solid #ccd6cf;background:white;border-radius:9px}input{font-size:16px;width:100%;margin:6px 0 14px;font-weight:400;background:#fafbf9}button,select,summary{cursor:pointer;font-weight:600;font-size:13px}button:hover,select:hover{background:#e4f7cc}button.primary{background:#184d40;color:white}button.primary:hover{background:#276755}button:disabled{opacity:.5}button:focus-visible,input:focus,select:focus{outline:3px solid #70be94}#list .row{padding:7px 0;border-bottom:1px solid #edf0eb;overflow-wrap:anywhere}#list button{padding:4px 9px;border:0;color:#26705a}#list span{min-width:0;flex:1}#report{background:#113e35;color:white;border-radius:16px;padding:20px;margin:5px 0 14px}#report small{color:#ccdfd8}#roi{font-size:36px;color:#c2f476;letter-spacing:-1px;overflow-wrap:anywhere}#stats .row{margin:9px 0;font-size:14px}#stats span{overflow-wrap:anywhere}hr{border:0;border-top:1px solid #44665f}footer{margin-top:24px}#message{color:#216449;font-size:13px}details{font-size:14px}#status{font-size:13px;color:#52655d}textarea{width:100%} @media(max-width:790px){main{grid-template-columns:1fr}header small{font-size:12px}.grid{gap:10px}}
+body{max-width:1240px;background:linear-gradient(150deg,#edf6ed,transparent 460px),#f6f7f3}
+a{color:#146046;font-weight:700;text-underline-offset:4px}
+section{box-shadow:0 8px 24px #103d3108}
+h1+p{max-width:680px;font-size:17px;margin-bottom:28px}
+#status{font-weight:600}
+#list{margin-top:10px}
+#list button{min-height:36px;background:#eef6ef}
+#list button:hover{background:#d4f3bb}
+#report{font-variant-numeric:tabular-nums;background:linear-gradient(120deg,#113e35,#185347)}
+#stats .note{border-top:1px solid #ffffff40;margin-top:14px;padding-top:12px;font-size:13px;color:#dff8c5;overflow-wrap:anywhere}
+input:invalid{border-color:#bb5032}
+footer{border-top:1px solid #d7ded6;padding-top:18px}
+@media(max-width:540px){header small{display:none}h1{line-height:1.05}h1+p{font-size:15px}.grid label{display:flex;flex-direction:column;justify-content:space-between;min-width:0}input{min-width:0}#list .row{flex-wrap:nowrap}#list span{font-size:14px}}
 </style>
 <header><strong><i>↗</i>Relay</strong><small>● &nbsp; Runs locally · No sign-in</small><button id="reset">Reset example</button></header>
 <h1>Plan your next outreach.</h1>
-<p>Explore work email formats and estimate the return on a campaign.</p>
+<p>Relay helps sales teams explore email formats and see how many customers a campaign needs to cover its cost.</p>
 <main>
-<section><b>01 &nbsp; / &nbsp; PROSPECTING</b><h2>Email permutator</h2><p>These are guesses. No mailbox is verified or contacted.</p>
+<section><b>01 &nbsp; / &nbsp; PROSPECTING</b><h2>Email permutator</h2><p>Enter a name and company domain to generate possible addresses. Relay never verifies or sends email.</p>
 <div class="grid"><label>First name<input id="first" value="Maya" maxlength="40"></label><label>Last name<input id="last" value="Patel" maxlength="40"></label></div>
 <label>Company domain<input id="domain" value="example.com" maxlength="253"></label>
 <div class="row"><span id="status" aria-live="polite"></span><button class="primary" id="copy">Copy all</button></div>
 <div id="message" role="status"></div><textarea hidden id="manual" aria-label="Select and copy addresses"></textarea><div id="list"></div>
 </section>
 <section><div class="row"><b>02 &nbsp; / &nbsp; FORECAST</b><select id="currency" aria-label="Currency, no conversion"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option></select></div>
-<h2>Cold-outreach ROI</h2><p>Use one campaign period. Currency changes units only.</p>
+<h2>Cold-outreach ROI</h2><p>Adjust the sample numbers to forecast a campaign. Changing currency only changes the unit.</p>
 <div class="grid" id="fields"></div>
 <div id="report" aria-live="polite"><small>Estimated return on investment</small><div id="roi"></div><div id="stats"></div></div>
 <details><summary>How the forecast works</summary><p>Expected wins = contacts × delivery rate × reply rate among delivered messages × win rate among replies. Fractional wins are averages. Contribution per win is revenue after fulfilment costs, before campaign costs.</p><p>Net gain = expected wins × contribution − campaign cost. ROI = net gain ÷ campaign cost × 100. Break-even wins round up to whole customers. Calculations use unrounded values.</p></details>
 </section></main>
-<footer>By Naren K · Independent AeroLeads application sample<small>Example inputs are illustrative.</small></footer>
+<footer><span>Built by <a href="https://github.com/onlynaren" target="_blank" rel="noopener noreferrer">@onlynaren</a> ↗</span><small>Estimates only · Your inputs stay in this browser</small></footer>
 <script>
 const el=id=>document.getElementById(id)
-const specs=[['Contacts',1000,10000000,1],['Delivery (%)',95,100],['Reply (%)',4,100],['Win per reply (%)',10,100],['Contribution per win',5000,1e9],['Campaign cost',10000,1e9]]
+const specs=[['Contacts',1000,10000000,1],['Delivery (%)',95,100],['Reply (%)',4,100],['Replies won (%)',10,100],['Contribution per win',5000,1e8,0.01],['Campaign cost',10000,1e8,0.01]]
 el('fields').innerHTML=specs.map(([label,value,max,step],i)=>'<label>'+label+'<input required type="number" min="0" max="'+max+'" step="'+(step||'any')+'" value="'+value+'" id="n'+i+'"></label>').join('')
 function patterns(first,last,domain){
  const clean=s=>s.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/['’ -]/g,'')
- const f=clean(first),l=clean(last),d=domain.trim().toLowerCase()
+ const f=clean(first),l=clean(last),d=domain.trim().toLowerCase().replace(/^https?:[/][/]/,'').replace(/[/]$/,'')
  if(!/^[a-z]+$/.test(f)||!/^[a-z]+$/.test(l)||d.length>253||!/^([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/.test(d))return []
  return [...new Set([f+'.'+l,f,f+l,f[0]+l,f+l[0],f+'_'+l,l+'.'+f,l,f[0]+'.'+l,f+'-'+l].filter(x=>x.length<=64).map(x=>x+'@'+d))]
 }
 function forecast(n,d,r,w,v,c){
  const delivered=n*d/100,replies=delivered*r/100,wins=replies*w/100,gain=wins*v-c
- return {delivered,replies,wins,gain,roi:c?gain/c*100:null,needed:c===0?0:v?Math.ceil(c/v):null}
+ return {delivered,replies,wins,gain,roi:c?gain/c*100:null,needed:c===0?0:v?Math.ceil(Math.round(c*100)/Math.round(v*100)):null}
 }
 async function copyText(value){
  el('manual').hidden=true
@@ -42,7 +55,7 @@ async function copyText(value){
 }
 function emails(){
  const addresses=patterns(...['first','last','domain'].map(k=>el(k).value))
- el('message').textContent='';el('manual').hidden=true
+ el('message').textContent='';el('manual').hidden=true;el('manual').value=''
  el('status').textContent=addresses.length?addresses.length+' possible addresses':'Use Latin letters and a domain like example.com.'
  el('copy').disabled=!addresses.length;el('copy').onclick=()=>copyText(addresses.join('\n'))
  el('list').replaceChildren()
@@ -54,13 +67,14 @@ function emails(){
 function update(){
  const inputs=specs.map((_,i)=>el('n'+i));el('stats').replaceChildren()
  const bad=inputs.findIndex(x=>!x.validity.valid)
- if(bad>=0){el('roi').textContent='—';el('stats').textContent=specs[bad][0]+' requires '+(bad===0?'a whole number':'a value')+' from 0 to '+specs[bad][2]+'.';return}
+ if(bad>=0){el('roi').textContent='—';el('stats').textContent=specs[bad][0]+' requires '+(bad===0?'a whole number':bad>=4?'an amount with up to two decimal places':'a value')+' from 0 to '+specs[bad][2]+'.';return}
  const a=inputs.map(x=>x.valueAsNumber),s=forecast(...a),unit=el('currency').value
  const fmt=x=>x.toLocaleString('en-US',{maximumFractionDigits:3})
  const money=x=>x.toLocaleString(unit==='INR'?'en-IN':'en-US',{style:'currency',currency:unit,maximumFractionDigits:2,minimumFractionDigits:0})
  el('roi').textContent=s.roi===null?'N/A · zero cost':fmt(s.roi)+'%'
  el('roi').style.color=s.gain<0?'#ffbda7':'#c2f476'
  el('stats').innerHTML=[['Delivered',fmt(s.delivered)],['Expected replies',fmt(s.replies)],['Expected wins',fmt(s.wins)],['Net gain',money(s.gain)],['Break-even wins',s.needed===null?'Unreachable':fmt(s.needed)]].map(([k,v])=>'<div class="row"><small>'+k+'</small><span>'+v+'</span></div>').join('')
+ const note=document.createElement('div');note.className='note';note.textContent=s.needed===null?'With no contribution per win, costs cannot be recovered.':s.needed===0?'With zero campaign cost, ROI is undefined.':s.needed>a[0]?'Even winning every contact would leave a loss.':Math.abs(s.gain)<0.005?'The forecast breaks even.':s.gain>0?'Projected surplus of '+money(s.gain)+' after campaign costs.':'Projected shortfall of '+money(-s.gain)+' after campaign costs.';el('stats').append(note)
 }
 document.querySelectorAll('section')[0].oninput=emails
 el('fields').oninput=update;el('currency').onchange=update
